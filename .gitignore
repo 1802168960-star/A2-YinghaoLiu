@@ -1,0 +1,4 @@
+bin/
+*.class
+park-data*.txt
+bad-park-data*.txt
