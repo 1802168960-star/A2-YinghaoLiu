@@ -1,3 +1,7 @@
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Scanner;
@@ -37,6 +41,9 @@ public class AssignmentTwo {
                 case "7":
                     runPartSix();
                     break;
+                case "8":
+                    runPartSeven();
+                    break;
 
                 case "0":
                     running = false;
@@ -55,13 +62,14 @@ public class AssignmentTwo {
         System.out.println("==============================================");
         System.out.println("THEME PARK MANAGEMENT - TEST MENU");
         System.out.println("==============================================");
-        System.out.println("1. Run all six parts");
+        System.out.println("1. Run all seven parts");
         System.out.println("2. Part 1 - People");
         System.out.println("3. Part 2 - Attractions and inspections");
         System.out.println("4. Part 3 - Waiting line");
         System.out.println("5. Part 4 - Visit history");
         System.out.println("6. Part 5 - Running cycles");
         System.out.println("7. Part 6 - Park management");
+        System.out.println("8. Part 7 - Save and restore");
         System.out.println("0. Exit");
         System.out.println("==============================================");
     }
@@ -73,8 +81,9 @@ public class AssignmentTwo {
         runPartFour();
         runPartFive();
         runPartSix();
+        runPartSeven();
         System.out.println();
-        System.out.println("All six parts completed.");
+        System.out.println("All seven parts completed.");
     }
 
     private static void runPartOne() {
@@ -262,6 +271,75 @@ public class AssignmentTwo {
         System.out.println("Magic Show seats served: " + park.getServedSeatCount("7002"));
         System.out.println("Distinct visitors across park: "
                 + park.getDistinctVisitorCount());
+    }
+
+    private static void runPartSeven() {
+        printSection("PART 7 - SAVE AND RESTORE");
+        ParkManager park = new ParkManager();
+        Staff operator = new Staff("5101", "Dana Kim", 35, "Ride Operator");
+        Visitor first = new Visitor("6101", "Amy Clark", 24);
+        Visitor second = new Visitor("6102", "Liam King", 19);
+        Visitor third = new Visitor("6103", "Zoe Turner", 31);
+        Ride ride = new Ride("7101", "Coaster", 2);
+        Show show = new Show("7102", "Magic Show", 3);
+
+        park.registerStaff(operator);
+        park.registerVisitor(first);
+        park.registerVisitor(second);
+        park.registerVisitor(third);
+        park.registerAttraction(ride);
+        park.registerAttraction(show);
+        System.out.println(ride.assignOperator(operator));
+        System.out.println(show.assignOperator(operator));
+        System.out.println(ride.addVisitorToLine(first));
+        System.out.println(ride.addVisitorToLine(second));
+        System.out.println(ride.recordVisitor(third));
+        System.out.println(show.addVisitorToLine(third));
+        System.out.println(show.recordVisitor(first));
+
+        File parkFile = new File("park-data.txt");
+        try {
+            ParkStorage.save(park, parkFile);
+            System.out.println("SUCCESS: Park saved to " + parkFile.getAbsolutePath());
+            ParkManager loaded = ParkStorage.load(parkFile);
+            Attraction loadedRide = loaded.findAttraction("7101");
+            Attraction loadedShow = loaded.findAttraction("7102");
+            System.out.println("SUCCESS: Park restored.");
+            System.out.println("Loaded attractions: " + loaded.getAllAttractions().size());
+            System.out.println("Ride waiting: " + loadedRide.getWaitingLineSnapshot().size());
+            System.out.println("Ride history: " + loadedRide.getHistoryCount());
+            System.out.println("Show waiting: " + loadedShow.getWaitingLineSnapshot().size());
+            System.out.println("Show history: " + loadedShow.getHistoryCount());
+            System.out.println("Distinct loaded visitors: "
+                    + loaded.getDistinctVisitorCount());
+        } catch (IOException exception) {
+            System.out.println("WARNING: Could not save the park: "
+                    + exception.getMessage());
+        } catch (ParkLoadException exception) {
+            System.out.println("WARNING: Could not restore the park: "
+                    + exception.getMessage());
+        }
+
+        try {
+            ParkStorage.load(new File("missing-park-data.txt"));
+            System.out.println("WARNING: Missing file was not rejected.");
+        } catch (ParkLoadException exception) {
+            System.out.println("Missing file handled: " + exception.getMessage());
+        }
+
+        File badFile = new File("bad-park-data.txt");
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(badFile))) {
+            writer.write("VISITOR,broken");
+        } catch (IOException exception) {
+            System.out.println("WARNING: Could not create bad test file: "
+                    + exception.getMessage());
+        }
+        try {
+            ParkStorage.load(badFile);
+            System.out.println("WARNING: Bad file was not rejected.");
+        } catch (ParkLoadException exception) {
+            System.out.println("Bad file handled: " + exception.getMessage());
+        }
     }
 
     private static void printSection(String title) {
