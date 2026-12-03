@@ -34,6 +34,9 @@ public class AssignmentTwo {
                 case "6":
                     runPartFive();
                     break;
+                case "7":
+                    runPartSix();
+                    break;
 
                 case "0":
                     running = false;
@@ -52,12 +55,13 @@ public class AssignmentTwo {
         System.out.println("==============================================");
         System.out.println("THEME PARK MANAGEMENT - TEST MENU");
         System.out.println("==============================================");
-        System.out.println("1. Run all five parts");
+        System.out.println("1. Run all six parts");
         System.out.println("2. Part 1 - People");
         System.out.println("3. Part 2 - Attractions and inspections");
         System.out.println("4. Part 3 - Waiting line");
         System.out.println("5. Part 4 - Visit history");
         System.out.println("6. Part 5 - Running cycles");
+        System.out.println("7. Part 6 - Park management");
         System.out.println("0. Exit");
         System.out.println("==============================================");
     }
@@ -68,8 +72,9 @@ public class AssignmentTwo {
         runPartThree();
         runPartFour();
         runPartFive();
+        runPartSix();
         System.out.println();
-        System.out.println("All five parts completed.");
+        System.out.println("All six parts completed.");
     }
 
     private static void runPartOne() {
@@ -224,6 +229,39 @@ public class AssignmentTwo {
         System.out.println("Ride history: " + ride.displayHistory());
         System.out.println(show);
         System.out.println("Show history: " + show.displayHistory());
+    }
+
+    private static void runPartSix() {
+        printSection("PART 6 - PARK MANAGEMENT");
+        ParkManager park = new ParkManager();
+        Staff operator = new Staff("5001", "Dana Kim", 35, "Ride Operator");
+        Visitor first = new Visitor("6001", "Amy Clark", 24);
+        Visitor second = new Visitor("6002", "Liam King", 19);
+        Visitor third = new Visitor("6003", "Zoe Turner", 31);
+        Ride ride = new Ride("7001", "Coaster", 2);
+        Show show = new Show("7002", "Magic Show", 3);
+
+        System.out.println(park.registerStaff(operator));
+        System.out.println(park.registerVisitor(first));
+        System.out.println(park.registerVisitor(second));
+        System.out.println(park.registerVisitor(third));
+        System.out.println(park.registerAttraction(ride));
+        System.out.println(park.registerAttraction(show));
+
+        System.out.println(ride.assignOperator(operator));
+        System.out.println(show.assignOperator(operator));
+        System.out.println(ride.recordVisitor(first));
+        System.out.println(ride.recordVisitor(second));
+        System.out.println(show.recordVisitor(first));
+        System.out.println(show.recordVisitor(third));
+
+        Attraction found = park.findAttraction("7001");
+        System.out.println("Lookup 7001: " + found);
+        System.out.println(park.displayReport());
+        System.out.println("Coaster seats served: " + park.getServedSeatCount("7001"));
+        System.out.println("Magic Show seats served: " + park.getServedSeatCount("7002"));
+        System.out.println("Distinct visitors across park: "
+                + park.getDistinctVisitorCount());
     }
 
     private static void printSection(String title) {
