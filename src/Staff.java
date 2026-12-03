@@ -17,6 +17,26 @@ public class Staff extends Person {
         return jobTitle;
     }
 
+    /**
+     * Performs an inspection through the shared Inspectable contract.
+     */
+    public String performInspection(Inspectable target, String result) {
+        if (target == null) {
+            return "WARNING: An inspectable object is required.";
+        }
+        if (target.isInspectionInProgress()) {
+            return "WARNING: " + target.getName() + " is already being inspected.";
+        }
+        String checkedResult = requireText(result, "Inspection result");
+        target.beginInspection();
+        System.out.println("  " + target.getName()
+                + " is closed while the inspection is in progress.");
+        target.recordInspectionResult(checkedResult);
+        target.finishInspection();
+        return "SUCCESS: " + getName() + " inspected " + target.getName()
+                + ". Result: " + checkedResult + ".";
+    }
+
     @Override
     public String getRole() {
         return "Staff";

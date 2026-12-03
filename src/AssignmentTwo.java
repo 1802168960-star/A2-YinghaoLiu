@@ -3,7 +3,7 @@ import java.util.Collections;
 import java.util.Scanner;
 
 /**
- * Starts the theme park management system and its test menu.
+ * Starts the theme park management system and the test menu.
  */
 public class AssignmentTwo {
     public static void main(String[] args) {
@@ -17,8 +17,24 @@ public class AssignmentTwo {
 
             switch (choice) {
                 case "1":
+                    runAllParts();
+                    break;
+                case "2":
                     runPartOne();
                     break;
+                case "3":
+                    runPartTwo();
+                    break;
+                case "4":
+                    runPartThree();
+                    break;
+                case "5":
+                    runPartFour();
+                    break;
+                case "6":
+                    runPartFive();
+                    break;
+
                 case "0":
                     running = false;
                     System.out.println("Goodbye.");
@@ -36,12 +52,28 @@ public class AssignmentTwo {
         System.out.println("==============================================");
         System.out.println("THEME PARK MANAGEMENT - TEST MENU");
         System.out.println("==============================================");
-        System.out.println("1. Run Part 1 - People");
+        System.out.println("1. Run all five parts");
+        System.out.println("2. Part 1 - People");
+        System.out.println("3. Part 2 - Attractions and inspections");
+        System.out.println("4. Part 3 - Waiting line");
+        System.out.println("5. Part 4 - Visit history");
+        System.out.println("6. Part 5 - Running cycles");
         System.out.println("0. Exit");
         System.out.println("==============================================");
     }
 
+    private static void runAllParts() {
+        runPartOne();
+        runPartTwo();
+        runPartThree();
+        runPartFour();
+        runPartFive();
+        System.out.println();
+        System.out.println("All five parts completed.");
+    }
+
     private static void runPartOne() {
+        printSection("PART 1 - PEOPLE");
         Staff staffOne = new Staff("1001", "Alice Chen", 30, "Ride Operator");
         Staff staffTwo = new Staff("1002", "Ben Patel", 28);
         Visitor visitorOne = new Visitor("2001", "Sam Lee", 22, "General");
@@ -54,9 +86,6 @@ public class AssignmentTwo {
         people.add(visitorOne);
         people.add(visitorTwo);
         people.add(visitorThree);
-
-        System.out.println();
-        System.out.println("--- PART 1: PEOPLE ---");
         for (Person person : people) {
             System.out.println(person);
         }
@@ -66,11 +95,141 @@ public class AssignmentTwo {
         visitors.add(visitorTwo);
         visitors.add(visitorThree);
         Collections.sort(visitors);
-
         System.out.println();
-        System.out.println("--- VISITORS ORDERED BY AGE ---");
+        System.out.println("Visitors ordered by age:");
         for (Visitor visitor : visitors) {
             System.out.println(visitor);
         }
+
+        Visitor sameVisitor = new Visitor("2001", "Sam Lee", 22, "General");
+        System.out.println("Same visitor ID is equal: "
+                + visitorOne.equals(sameVisitor));
+    }
+
+    private static void runPartTwo() {
+        printSection("PART 2 - ATTRACTIONS AND INSPECTIONS");
+        Staff safetyOfficer = new Staff("1101", "Carla Singh", 34, "Safety Officer");
+        Ride ride = new Ride("2101", "Thunder Coaster", 2);
+        Show show = new Show("2102", "Magic Show", 3);
+        Toilet toilet = new Toilet("Main Toilet");
+
+        System.out.println(ride);
+        System.out.println(show);
+        System.out.println(toilet);
+        System.out.println(ride.assignOperator(safetyOfficer));
+        System.out.println(show.assignOperator(safetyOfficer));
+        System.out.println(safetyOfficer.performInspection(
+                ride, "Brakes and restraints passed."));
+        System.out.println(safetyOfficer.performInspection(
+                toilet, "Clean and stocked."));
+        System.out.println(ride.removeOperator());
+        System.out.println(show.removeOperator());
+    }
+
+    private static void runPartThree() {
+        printSection("PART 3 - WAITING LINE");
+        Ride ride = new Ride("2201", "Ferris Wheel", 2);
+        Visitor first = new Visitor("3001", "Amy Clark", 24);
+        Visitor second = new Visitor("3002", "Liam King", 19);
+        Visitor third = new Visitor("3003", "Zoe Turner", 31);
+
+        System.out.println(ride.addVisitorToLine(first));
+        System.out.println(ride.addVisitorToLine(second));
+        System.out.println(ride.addVisitorToLine(third));
+        System.out.println("Waiting line: " + ride.displayWaitingLine());
+        System.out.println(ride.removeNextVisitor());
+        System.out.println("Waiting line after removal: "
+                + ride.displayWaitingLine());
+    }
+
+    private static void runPartFour() {
+        printSection("PART 4 - VISIT HISTORY");
+        Ride ride = new Ride("2301", "Haunted House", 3);
+        Visitor first = new Visitor("3101", "Amy Clark", 24);
+        Visitor second = new Visitor("3102", "Liam King", 19);
+        Visitor third = new Visitor("3103", "Zoe Turner", 31);
+
+        System.out.println(ride.recordVisitor(first));
+        System.out.println(ride.recordVisitor(second));
+        System.out.println(ride.recordVisitor(first));
+        System.out.println(ride.recordVisitor(third));
+        System.out.println("Contains first visitor: "
+                + ride.containsVisitor(new Visitor("3101", "Amy Clark", 24)));
+        System.out.println("History count: " + ride.getHistoryCount());
+        System.out.println("History in service order:");
+        System.out.println(ride.displayHistory());
+        System.out.println("History by age:");
+        System.out.println(ride.displayHistoryByAge());
+        System.out.println("History by name and age:");
+        System.out.println(ride.displayHistoryByNameThenAge());
+    }
+
+    private static void runPartFive() {
+        printSection("PART 5 - RUNNING CYCLES");
+        Staff operator = new Staff("1401", "Dana Kim", 35, "Ride Operator");
+        Visitor first = new Visitor("4001", "Amy Clark", 24);
+        Visitor second = new Visitor("4002", "Liam King", 19);
+        Visitor third = new Visitor("4003", "Zoe Turner", 31);
+        Visitor fourth = new Visitor("4004", "Eli Brooks", 27);
+        Visitor fifth = new Visitor("4005", "Maya Price", 21);
+        Visitor sixth = new Visitor("4006", "Owen Hall", 29);
+
+        Ride ride = new Ride("2401", "Coaster", 2);
+        Show show = new Show("2402", "Stunt Show", 2);
+        Ride noOperatorRide = new Ride("2403", "No Operator Ride", 2);
+        Ride emptyRide = new Ride("2404", "Empty Ride", 2);
+        Ride closedRide = new Ride("2405", "Inspection Ride", 2);
+        Show noOperatorShow = new Show("2406", "No Operator Show", 2);
+
+        System.out.println(ride.assignOperator(operator));
+        System.out.println(show.assignOperator(operator));
+        System.out.println(emptyRide.assignOperator(operator));
+        System.out.println(closedRide.assignOperator(operator));
+
+        System.out.println(ride.addVisitorToLine(first));
+        System.out.println(ride.addVisitorToLine(second));
+        System.out.println(ride.addVisitorToLine(third));
+        System.out.println(show.addVisitorToLine(fourth));
+        System.out.println(show.addVisitorToLine(fifth));
+        System.out.println(noOperatorRide.addVisitorToLine(sixth));
+        System.out.println(closedRide.addVisitorToLine(first));
+        System.out.println(noOperatorShow.addVisitorToLine(second));
+
+        System.out.println("Before cycles:");
+        System.out.println(ride);
+        System.out.println(show);
+
+        System.out.println("Ride cycle 1:");
+        ride.runCycle();
+        System.out.println("Ride cycle 2:");
+        ride.runCycle();
+        System.out.println("Show cycle 1:");
+        show.runCycle();
+        System.out.println("Show cycle 2:");
+        show.runCycle();
+
+        System.out.println("No-operator ride:");
+        noOperatorRide.runCycle();
+        System.out.println("Empty ride:");
+        emptyRide.runCycle();
+        System.out.println("Ride closed for inspection:");
+        closedRide.beginInspection();
+        closedRide.runCycle();
+        closedRide.finishInspection();
+        System.out.println("No-operator show:");
+        noOperatorShow.runCycle();
+
+        System.out.println("After cycles:");
+        System.out.println(ride);
+        System.out.println("Ride history: " + ride.displayHistory());
+        System.out.println(show);
+        System.out.println("Show history: " + show.displayHistory());
+    }
+
+    private static void printSection(String title) {
+        System.out.println();
+        System.out.println("==============================================");
+        System.out.println(title);
+        System.out.println("==============================================");
     }
 }
