@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Scanner;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Starts the theme park management system and the test menu.
@@ -44,7 +47,9 @@ public class AssignmentTwo {
                 case "8":
                     runPartSeven();
                     break;
-
+                case "9":
+                    runPartEight();
+                    break;
                 case "0":
                     running = false;
                     System.out.println("Goodbye.");
@@ -62,7 +67,7 @@ public class AssignmentTwo {
         System.out.println("==============================================");
         System.out.println("THEME PARK MANAGEMENT - TEST MENU");
         System.out.println("==============================================");
-        System.out.println("1. Run all seven parts");
+        System.out.println("1. Run all eight parts");
         System.out.println("2. Part 1 - People");
         System.out.println("3. Part 2 - Attractions and inspections");
         System.out.println("4. Part 3 - Waiting line");
@@ -70,6 +75,7 @@ public class AssignmentTwo {
         System.out.println("6. Part 5 - Running cycles");
         System.out.println("7. Part 6 - Park management");
         System.out.println("8. Part 7 - Save and restore");
+        System.out.println("9. Part 8 - Concurrent operation");
         System.out.println("0. Exit");
         System.out.println("==============================================");
     }
@@ -82,8 +88,9 @@ public class AssignmentTwo {
         runPartFive();
         runPartSix();
         runPartSeven();
+        runPartEight();
         System.out.println();
-        System.out.println("All seven parts completed.");
+        System.out.println("All eight parts completed.");
     }
 
     private static void runPartOne() {
@@ -340,6 +347,63 @@ public class AssignmentTwo {
         } catch (ParkLoadException exception) {
             System.out.println("Bad file handled: " + exception.getMessage());
         }
+    }
+
+    private static void runPartEight() {
+        printSection("PART 8 - CONCURRENT OPERATION");
+        Staff operator = new Staff("5201", "Dana Kim", 35, "Ride Operator");
+        Visitor first = new Visitor("6201", "Amy Clark", 24);
+        Visitor second = new Visitor("6202", "Liam King", 19);
+        Visitor third = new Visitor("6203", "Zoe Turner", 31);
+        Visitor fourth = new Visitor("6204", "Eli Brooks", 27);
+        Ride ride = new Ride("7201", "Coaster", 2);
+        Show show = new Show("7202", "Magic Show", 1);
+
+        System.out.println(ride.assignOperator(operator));
+        System.out.println(show.assignOperator(operator));
+        System.out.println(ride.addVisitorToLine(first));
+        System.out.println(ride.addVisitorToLine(second));
+        System.out.println(ride.addVisitorToLine(third));
+        System.out.println(ride.addVisitorToLine(fourth));
+        System.out.println(show.addVisitorToLine(first));
+        System.out.println(show.addVisitorToLine(second));
+
+        ParkCounter counter = new ParkCounter();
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        submitCycles(pool, ride, 2, counter);
+        submitCycles(pool, show, 3, counter);
+        pool.shutdown();
+
+        try {
+            if (!pool.awaitTermination(10, TimeUnit.SECONDS)) {
+                System.out.println("WARNING: Concurrent tasks did not finish in time.");
+            }
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            System.out.println("WARNING: Main thread was interrupted.");
+        }
+        System.out.println("Park-wide visitors served: "
+                + counter.getTotalVisitorsServed());
+    }
+
+    private static void submitCycles(ExecutorService pool,
+            final Attraction attraction, final int cycleCount,
+            final ParkCounter counter) {
+        pool.submit(new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 0; i < cycleCount; i++) {
+                    int served = attraction.runCycle();
+                    counter.addServedVisitors(served);
+                    try {
+                        Thread.sleep(100);
+                    } catch (InterruptedException exception) {
+                        Thread.currentThread().interrupt();
+                        return;
+                    }
+                }
+            }
+        });
     }
 
     private static void printSection(String title) {
