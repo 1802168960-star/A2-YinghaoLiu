@@ -13,6 +13,9 @@ public class Staff extends Person {
         this(id, name, age, "Attraction Operator");
     }
 
+    /**
+     * Returns the staff member's job title.
+     */
     public String getJobTitle() {
         return jobTitle;
     }

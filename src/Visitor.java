@@ -13,6 +13,9 @@ public class Visitor extends Person implements Comparable<Visitor> {
         this(id, name, age, "General");
     }
 
+    /**
+     * Returns the visitor's ticket type.
+     */
     public String getTicketType() {
         return ticketType;
     }
@@ -22,6 +25,9 @@ public class Visitor extends Person implements Comparable<Visitor> {
         return "Visitor";
     }
 
+    /**
+     * Orders visitors by age, then name and ID.
+     */
     @Override
     public int compareTo(Visitor other) {
         if (getAge() < other.getAge()) {

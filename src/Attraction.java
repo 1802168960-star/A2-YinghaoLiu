@@ -1,4 +1,4 @@
-import java.util.ArrayDeque;
+import java.util.LinkedList;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -39,26 +39,41 @@ public abstract class Attraction {
         this.id = id;
         this.name = name.trim();
         this.maxVisitorsPerCycle = maxVisitorsPerCycle;
-        this.waitingLine = new ArrayDeque<>();
+        this.waitingLine = new LinkedList<>();
         this.visitHistory = new ArrayList<>();
     }
 
+    /**
+     * Returns the attraction ID.
+     */
     public final String getId() {
         return id;
     }
 
+    /**
+     * Returns the attraction name.
+     */
     public final String getName() {
         return name;
     }
 
+    /**
+     * Returns the maximum batch size for one cycle.
+     */
     public final int getMaxVisitorsPerCycle() {
         return maxVisitorsPerCycle;
     }
 
+    /**
+     * Returns the current operator, or null when none is assigned.
+     */
     public final Staff getOperator() {
         return operator;
     }
 
+    /**
+     * Returns how many cycles have run.
+     */
     public final int getCycleCount() {
         return cyclesRun;
     }
@@ -108,6 +123,9 @@ public abstract class Attraction {
         return "SUCCESS: " + visitor.getName() + " left the line for " + name + ".";
     }
 
+    /**
+     * Returns true when at least one visitor is waiting.
+     */
     public final boolean hasWaitingVisitors() {
         return !waitingLine.isEmpty();
     }
@@ -149,14 +167,23 @@ public abstract class Attraction {
         return "SUCCESS: " + visitor.getName() + " was recorded in the history for " + name + ".";
     }
 
+    /**
+     * Returns true when the visitor appears in the history.
+     */
     public final boolean containsVisitor(Visitor visitor) {
         return visitHistory.contains(visitor);
     }
 
+    /**
+     * Returns the number of entries in the history.
+     */
     public final int getHistoryCount() {
         return visitHistory.size();
     }
 
+    /**
+     * Returns a copy of the visit history.
+     */
     public final ArrayList<Visitor> getHistorySnapshot() {
         return new ArrayList<>(visitHistory);
     }
@@ -231,12 +258,21 @@ public abstract class Attraction {
         return served.size();
     }
 
+    /**
+     * Checks the subclass-specific rule for running a cycle.
+     */
     protected abstract boolean canRunCycle();
 
+    /**
+     * Returns true while the attraction is closed for inspection.
+     */
     protected boolean isClosedForInspection() {
         return false;
     }
 
+    /**
+     * Returns the type name used in reports.
+     */
     public abstract String getAttractionType();
 
     /**

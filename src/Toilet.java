@@ -6,6 +6,9 @@ public class Toilet implements Inspectable {
     private boolean inspectionInProgress;
     private String lastInspectionResult = "No inspection yet.";
 
+    /**
+     * Creates a toilet with the given name.
+     */
     public Toilet(String name) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Toilet name cannot be blank.");

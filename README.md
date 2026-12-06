@@ -2,34 +2,41 @@
 
 PROG2004 Assessment 2: theme park attraction and visitor management system.
 
-## Run
+## Compile
 
-Open `src/AssignmentTwo.java` in VS Code and run the `main` method.
-
-From a terminal in the project folder, the program can also be compiled and run with:
+From the project folder:
 
 ```powershell
 javac -Xlint:all -d bin src\*.java
+```
+
+## Run the full demonstration
+
+```powershell
 java -cp bin AssignmentTwo
 ```
 
-The program uses only the Java standard library.
+`AssignmentTwo.main` runs Parts 1 to 8 in order without asking for input. It finishes with:
 
-## Test menu
+```text
+All eight parts completed.
+```
 
-- `1`: run Parts 1 to 8
-- `2` to `9`: run one Part at a time
-- `0`: exit
+## Optional single-part testing
 
-The menu creates the required test objects automatically. No test code needs to be written by hand.
+```powershell
+java -cp bin TestMenu
+```
 
-## Main classes
+`TestMenu` is a separate test helper. It does not contain the business logic; it only calls the same eight demonstration methods when a smaller test is needed.
 
-- `Person`, `Staff`, `Visitor`: park people and inheritance
-- `Attraction`, `Ride`, `Show`: shared attraction state and different run rules
-- `Inspectable`, `Toilet`: inspection through a shared interface
-- `VisitorNameAgeComparator`: second history ordering
-- `ParkManager`: park-wide collections and lookup
-- `ParkStorage`, `ParkLoadException`: save, restore and error handling
-- `ParkCounter`: safe counting during concurrent execution
-- `AssignmentTwo`: program entry point and test menu
+## Design summary
+
+- `Person`, `Staff` and `Visitor` use inheritance, encapsulation and ID-based equality.
+- `Attraction`, `Ride` and `Show` share common state while providing different cycle rules.
+- `Inspectable` gives `Ride` and `Toilet` one common inspection contract.
+- `Queue` with `LinkedList` handles first-in-first-out waiting lines.
+- `ArrayList` stores visit history, `HashSet` counts distinct visitors, and `HashMap` supports ID lookup.
+- `ParkStorage` saves tab-separated records and skips malformed lines when possible.
+- `ParkCounter` uses `synchronized` methods for the shared concurrent total.
+- The project uses only the Java standard library.

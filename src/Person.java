@@ -19,14 +19,23 @@ public abstract class Person {
         this.age = age;
     }
 
+    /**
+     * Returns the person's numeric ID.
+     */
     public final String getId() {
         return id;
     }
 
+    /**
+     * Returns the person's name.
+     */
     public final String getName() {
         return name;
     }
 
+    /**
+     * Returns the person's age.
+     */
     public final int getAge() {
         return age;
     }
@@ -42,6 +51,9 @@ public abstract class Person {
                 + " | Age: " + age;
     }
 
+    /**
+     * Compares people by type and ID.
+     */
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -54,6 +66,9 @@ public abstract class Person {
         return id.equals(person.id);
     }
 
+    /**
+     * Returns a hash code based on the ID.
+     */
     @Override
     public int hashCode() {
         return id.hashCode();

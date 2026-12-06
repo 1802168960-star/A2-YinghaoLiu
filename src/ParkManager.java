@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 
@@ -10,6 +11,9 @@ public class ParkManager {
     private final HashMap<String, Visitor> visitors;
     private final HashMap<String, Attraction> attractions;
 
+    /**
+     * Creates an empty park manager.
+     */
     public ParkManager() {
         staffMembers = new HashMap<>();
         visitors = new HashMap<>();
@@ -68,6 +72,9 @@ public class ParkManager {
         return attractions.get(id.trim());
     }
 
+    /**
+     * Returns one attraction's served seats, or -1 when it is not found.
+     */
     public int getServedSeatCount(String attractionId) {
         Attraction attraction = findAttraction(attractionId);
         if (attraction == null) {
@@ -87,16 +94,43 @@ public class ParkManager {
         return distinctVisitors.size();
     }
 
+    /**
+     * Returns all attractions in ID order.
+     */
     public ArrayList<Attraction> getAllAttractions() {
-        return new ArrayList<>(attractions.values());
+        ArrayList<String> ids = new ArrayList<>(attractions.keySet());
+        Collections.sort(ids);
+        ArrayList<Attraction> result = new ArrayList<>();
+        for (String id : ids) {
+            result.add(attractions.get(id));
+        }
+        return result;
     }
 
+    /**
+     * Returns all staff members in ID order.
+     */
     public ArrayList<Staff> getAllStaff() {
-        return new ArrayList<>(staffMembers.values());
+        ArrayList<String> ids = new ArrayList<>(staffMembers.keySet());
+        Collections.sort(ids);
+        ArrayList<Staff> result = new ArrayList<>();
+        for (String id : ids) {
+            result.add(staffMembers.get(id));
+        }
+        return result;
     }
 
+    /**
+     * Returns all visitors in ID order.
+     */
     public ArrayList<Visitor> getAllVisitors() {
-        return new ArrayList<>(visitors.values());
+        ArrayList<String> ids = new ArrayList<>(visitors.keySet());
+        Collections.sort(ids);
+        ArrayList<Visitor> result = new ArrayList<>();
+        for (String id : ids) {
+            result.add(visitors.get(id));
+        }
+        return result;
     }
 
     /**
@@ -107,7 +141,7 @@ public class ParkManager {
             return "No attractions have been registered.";
         }
         StringBuilder result = new StringBuilder();
-        for (Attraction attraction : attractions.values()) {
+        for (Attraction attraction : getAllAttractions()) {
             if (result.length() > 0) {
                 result.append(System.lineSeparator());
             }

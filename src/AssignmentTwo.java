@@ -1,99 +1,54 @@
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Scanner;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Starts the theme park management system and the test menu.
+ * Runs the scripted demonstration for the theme park system.
  */
 public class AssignmentTwo {
+    /**
+     * Runs the complete demonstration required by the assignment brief.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        boolean running = true;
-
-        while (running) {
-            printMenu();
-            System.out.print("Choose an option: ");
-            String choice = scanner.nextLine().trim();
-
-            switch (choice) {
-                case "1":
-                    runAllParts();
-                    break;
-                case "2":
-                    runPartOne();
-                    break;
-                case "3":
-                    runPartTwo();
-                    break;
-                case "4":
-                    runPartThree();
-                    break;
-                case "5":
-                    runPartFour();
-                    break;
-                case "6":
-                    runPartFive();
-                    break;
-                case "7":
-                    runPartSix();
-                    break;
-                case "8":
-                    runPartSeven();
-                    break;
-                case "9":
-                    runPartEight();
-                    break;
-                case "0":
-                    running = false;
-                    System.out.println("Goodbye.");
-                    break;
-                default:
-                    System.out.println("WARNING: Invalid menu option.");
-                    break;
-            }
-        }
-        scanner.close();
-    }
-
-    private static void printMenu() {
-        System.out.println();
         System.out.println("==============================================");
-        System.out.println("THEME PARK MANAGEMENT - TEST MENU");
+        System.out.println("THEME PARK MANAGEMENT - FULL DEMO");
         System.out.println("==============================================");
-        System.out.println("1. Run all eight parts");
-        System.out.println("2. Part 1 - People");
-        System.out.println("3. Part 2 - Attractions and inspections");
-        System.out.println("4. Part 3 - Waiting line");
-        System.out.println("5. Part 4 - Visit history");
-        System.out.println("6. Part 5 - Running cycles");
-        System.out.println("7. Part 6 - Park management");
-        System.out.println("8. Part 7 - Save and restore");
-        System.out.println("9. Part 8 - Concurrent operation");
-        System.out.println("0. Exit");
-        System.out.println("==============================================");
-    }
 
-    private static void runAllParts() {
+        // Part 1 - People
         runPartOne();
+        // Part 2 - Attractions and inspections
         runPartTwo();
+        // Part 3 - Waiting line
         runPartThree();
+        // Part 4 - Visit history
         runPartFour();
+        // Part 5 - Running cycles
         runPartFive();
+        // Part 6 - Park management
         runPartSix();
+        // Part 7 - Save and restore
         runPartSeven();
+        // Part 8 - Concurrent operation
         runPartEight();
+
         System.out.println();
         System.out.println("All eight parts completed.");
     }
 
-    private static void runPartOne() {
+    /**
+     * Runs the Part 1 demonstration.
+     */
+    static void runPartOne() {
         printSection("PART 1 - PEOPLE");
         Staff staffOne = new Staff("1001", "Alice Chen", 30, "Ride Operator");
         Staff staffTwo = new Staff("1002", "Ben Patel", 28);
@@ -127,7 +82,10 @@ public class AssignmentTwo {
                 + visitorOne.equals(sameVisitor));
     }
 
-    private static void runPartTwo() {
+    /**
+     * Runs the Part 2 demonstration.
+     */
+    static void runPartTwo() {
         printSection("PART 2 - ATTRACTIONS AND INSPECTIONS");
         Staff safetyOfficer = new Staff("1101", "Carla Singh", 34, "Safety Officer");
         Ride ride = new Ride("2101", "Thunder Coaster", 2);
@@ -147,7 +105,10 @@ public class AssignmentTwo {
         System.out.println(show.removeOperator());
     }
 
-    private static void runPartThree() {
+    /**
+     * Runs the Part 3 demonstration.
+     */
+    static void runPartThree() {
         printSection("PART 3 - WAITING LINE");
         Ride ride = new Ride("2201", "Ferris Wheel", 2);
         Visitor first = new Visitor("3001", "Amy Clark", 24);
@@ -163,7 +124,10 @@ public class AssignmentTwo {
                 + ride.displayWaitingLine());
     }
 
-    private static void runPartFour() {
+    /**
+     * Runs the Part 4 demonstration.
+     */
+    static void runPartFour() {
         printSection("PART 4 - VISIT HISTORY");
         Ride ride = new Ride("2301", "Haunted House", 3);
         Visitor first = new Visitor("3101", "Amy Clark", 24);
@@ -185,7 +149,10 @@ public class AssignmentTwo {
         System.out.println(ride.displayHistoryByNameThenAge());
     }
 
-    private static void runPartFive() {
+    /**
+     * Runs the Part 5 demonstration.
+     */
+    static void runPartFive() {
         printSection("PART 5 - RUNNING CYCLES");
         Staff operator = new Staff("1401", "Dana Kim", 35, "Ride Operator");
         Visitor first = new Visitor("4001", "Amy Clark", 24);
@@ -247,7 +214,10 @@ public class AssignmentTwo {
         System.out.println("Show history: " + show.displayHistory());
     }
 
-    private static void runPartSix() {
+    /**
+     * Runs the Part 6 demonstration.
+     */
+    static void runPartSix() {
         printSection("PART 6 - PARK MANAGEMENT");
         ParkManager park = new ParkManager();
         Staff operator = new Staff("5001", "Dana Kim", 35, "Ride Operator");
@@ -280,7 +250,10 @@ public class AssignmentTwo {
                 + park.getDistinctVisitorCount());
     }
 
-    private static void runPartSeven() {
+    /**
+     * Runs the Part 7 save, restore and bad-file demonstration.
+     */
+    static void runPartSeven() {
         printSection("PART 7 - SAVE AND RESTORE");
         ParkManager park = new ParkManager();
         Staff operator = new Staff("5101", "Dana Kim", 35, "Ride Operator");
@@ -290,12 +263,12 @@ public class AssignmentTwo {
         Ride ride = new Ride("7101", "Coaster", 2);
         Show show = new Show("7102", "Magic Show", 3);
 
-        park.registerStaff(operator);
-        park.registerVisitor(first);
-        park.registerVisitor(second);
-        park.registerVisitor(third);
-        park.registerAttraction(ride);
-        park.registerAttraction(show);
+        System.out.println(park.registerStaff(operator));
+        System.out.println(park.registerVisitor(first));
+        System.out.println(park.registerVisitor(second));
+        System.out.println(park.registerVisitor(third));
+        System.out.println(park.registerAttraction(ride));
+        System.out.println(park.registerAttraction(show));
         System.out.println(ride.assignOperator(operator));
         System.out.println(show.assignOperator(operator));
         System.out.println(ride.addVisitorToLine(first));
@@ -309,16 +282,8 @@ public class AssignmentTwo {
             ParkStorage.save(park, parkFile);
             System.out.println("SUCCESS: Park saved to " + parkFile.getAbsolutePath());
             ParkManager loaded = ParkStorage.load(parkFile);
-            Attraction loadedRide = loaded.findAttraction("7101");
-            Attraction loadedShow = loaded.findAttraction("7102");
-            System.out.println("SUCCESS: Park restored.");
             System.out.println("Loaded attractions: " + loaded.getAllAttractions().size());
-            System.out.println("Ride waiting: " + loadedRide.getWaitingLineSnapshot().size());
-            System.out.println("Ride history: " + loadedRide.getHistoryCount());
-            System.out.println("Show waiting: " + loadedShow.getWaitingLineSnapshot().size());
-            System.out.println("Show history: " + loadedShow.getHistoryCount());
-            System.out.println("Distinct loaded visitors: "
-                    + loaded.getDistinctVisitorCount());
+            printRestoreChecks(park, loaded);
         } catch (IOException exception) {
             System.out.println("WARNING: Could not save the park: "
                     + exception.getMessage());
@@ -334,22 +299,27 @@ public class AssignmentTwo {
             System.out.println("Missing file handled: " + exception.getMessage());
         }
 
-        File badFile = new File("bad-park-data.txt");
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(badFile))) {
-            writer.write("VISITOR,broken");
-        } catch (IOException exception) {
-            System.out.println("WARNING: Could not create bad test file: "
-                    + exception.getMessage());
-        }
+        File partialBadFile = new File("bad-park-data.txt");
         try {
-            ParkStorage.load(badFile);
-            System.out.println("WARNING: Bad file was not rejected.");
+            createPartiallyBadFile(parkFile, partialBadFile);
+            System.out.println("Loading a file with one bad line...");
+            ParkManager loadedWithBadLine = ParkStorage.load(partialBadFile);
+            System.out.println("Attractions loaded after bad line: "
+                    + loadedWithBadLine.getAllAttractions().size());
+            printRestoreChecks(park, loadedWithBadLine);
+        } catch (IOException exception) {
+            System.out.println("WARNING: Could not create the bad test file: "
+                    + exception.getMessage());
         } catch (ParkLoadException exception) {
-            System.out.println("Bad file handled: " + exception.getMessage());
+            System.out.println("WARNING: The bad test file was not restored: "
+                    + exception.getMessage());
         }
     }
 
-    private static void runPartEight() {
+    /**
+     * Runs the Part 8 concurrent demonstration.
+     */
+    static void runPartEight() {
         printSection("PART 8 - CONCURRENT OPERATION");
         Staff operator = new Staff("5201", "Dana Kim", 35, "Ride Operator");
         Visitor first = new Visitor("6201", "Amy Clark", 24);
@@ -370,15 +340,17 @@ public class AssignmentTwo {
 
         ParkCounter counter = new ParkCounter();
         ExecutorService pool = Executors.newFixedThreadPool(2);
-        submitCycles(pool, ride, 2, counter);
-        submitCycles(pool, show, 3, counter);
+        pool.submit(new CycleTask(ride, 2, counter));
+        pool.submit(new CycleTask(show, 3, counter));
         pool.shutdown();
 
         try {
             if (!pool.awaitTermination(10, TimeUnit.SECONDS)) {
+                pool.shutdownNow();
                 System.out.println("WARNING: Concurrent tasks did not finish in time.");
             }
         } catch (InterruptedException exception) {
+            pool.shutdownNow();
             Thread.currentThread().interrupt();
             System.out.println("WARNING: Main thread was interrupted.");
         }
@@ -386,24 +358,99 @@ public class AssignmentTwo {
                 + counter.getTotalVisitorsServed());
     }
 
-    private static void submitCycles(ExecutorService pool,
-            final Attraction attraction, final int cycleCount,
-            final ParkCounter counter) {
-        pool.submit(new Runnable() {
-            @Override
-            public void run() {
-                for (int i = 0; i < cycleCount; i++) {
-                    int served = attraction.runCycle();
-                    counter.addServedVisitors(served);
-                    try {
-                        Thread.sleep(100);
-                    } catch (InterruptedException exception) {
-                        Thread.currentThread().interrupt();
-                        return;
-                    }
+    private static void printRestoreChecks(ParkManager expected, ParkManager loaded) {
+        ArrayList<Attraction> expectedAttractions = expected.getAllAttractions();
+        ArrayList<Attraction> loadedAttractions = loaded.getAllAttractions();
+        boolean detailsMatch = expectedAttractions.size() == loadedAttractions.size();
+        boolean operatorsMatch = detailsMatch;
+        boolean waitingMatch = detailsMatch;
+        boolean historyMatch = detailsMatch;
+
+        if (detailsMatch) {
+            for (Attraction expectedAttraction : expectedAttractions) {
+                Attraction loadedAttraction = loaded.findAttraction(
+                        expectedAttraction.getId());
+                if (loadedAttraction == null) {
+                    detailsMatch = false;
+                    operatorsMatch = false;
+                    waitingMatch = false;
+                    historyMatch = false;
+                    break;
                 }
+
+                detailsMatch = detailsMatch
+                        && expectedAttraction.getName().equals(loadedAttraction.getName())
+                        && expectedAttraction.getAttractionType().equals(
+                                loadedAttraction.getAttractionType())
+                        && expectedAttraction.getMaxVisitorsPerCycle()
+                                == loadedAttraction.getMaxVisitorsPerCycle()
+                        && expectedAttraction.getCycleCount()
+                                == loadedAttraction.getCycleCount();
+                operatorsMatch = operatorsMatch && sameStaff(
+                        expectedAttraction.getOperator(), loadedAttraction.getOperator());
+                waitingMatch = waitingMatch && sameVisitorDetails(
+                        expectedAttraction.getWaitingLineSnapshot(),
+                        loadedAttraction.getWaitingLineSnapshot());
+                historyMatch = historyMatch && sameVisitorDetails(
+                        expectedAttraction.getHistorySnapshot(),
+                        loadedAttraction.getHistorySnapshot());
             }
-        });
+        }
+
+        boolean visitorsMatch = sameVisitorDetails(
+                expected.getAllVisitors(), loaded.getAllVisitors());
+        printCheck("Attraction details", detailsMatch);
+        printCheck("Operators", operatorsMatch);
+        printCheck("Waiting visitors", waitingMatch);
+        printCheck("History visitors", historyMatch);
+        printCheck("Visitor details", visitorsMatch);
+    }
+
+    private static boolean sameStaff(Staff first, Staff second) {
+        if (first == null || second == null) {
+            return first == second;
+        }
+        return first.getId().equals(second.getId())
+                && first.getName().equals(second.getName())
+                && first.getAge() == second.getAge()
+                && first.getJobTitle().equals(second.getJobTitle());
+    }
+
+    private static boolean sameVisitorDetails(ArrayList<Visitor> first,
+            ArrayList<Visitor> second) {
+        if (first.size() != second.size()) {
+            return false;
+        }
+        for (int i = 0; i < first.size(); i++) {
+            Visitor visitorOne = first.get(i);
+            Visitor visitorTwo = second.get(i);
+            if (!visitorOne.getId().equals(visitorTwo.getId())
+                    || !visitorOne.getName().equals(visitorTwo.getName())
+                    || visitorOne.getAge() != visitorTwo.getAge()
+                    || !visitorOne.getTicketType().equals(visitorTwo.getTicketType())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static void printCheck(String label, boolean passed) {
+        System.out.println((passed ? "SUCCESS: " : "WARNING: ")
+                + label + (passed ? " matched." : " did not match."));
+    }
+
+    private static void createPartiallyBadFile(File goodFile, File badFile)
+            throws IOException {
+        try (BufferedReader reader = new BufferedReader(new FileReader(goodFile));
+                BufferedWriter writer = new BufferedWriter(new FileWriter(badFile))) {
+            writer.write("BROKEN\tline");
+            writer.newLine();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                writer.write(line);
+                writer.newLine();
+            }
+        }
     }
 
     private static void printSection(String title) {

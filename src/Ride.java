@@ -5,6 +5,9 @@ public class Ride extends Attraction implements Inspectable {
     private boolean inspectionInProgress;
     private String lastInspectionResult = "No inspection yet.";
 
+    /**
+     * Creates a ride with the given capacity.
+     */
     public Ride(String id, String name, int maxVisitorsPerCycle) {
         super(id, name, maxVisitorsPerCycle);
     }
